@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes Koneksi LaundryKu</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color:#12303A}
+  h1{font-size:1.4rem}
+  .row{display:flex;gap:8px;margin-bottom:16px}
+  input{flex:1;padding:10px;border:1px solid #bcd;border-radius:8px;font:inherit}
+  button{padding:10px 16px;border:0;border-radius:8px;background:#0E5A6B;color:#fff;font-weight:700;cursor:pointer}
+  .tes{border:1px solid #cfe3e8;border-left:6px solid #bbb;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+  .tes.ok{border-left-color:#16a34a;background:#f0fdf4}
+  .tes.gagal{border-left-color:#dc2626;background:#fef2f2}
+  .tes small{display:block;margin-top:4px;color:#555;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>Tes koneksi frontend ke backend</h1>
+<div class="row">
+  <input id="url" value="http://127.0.0.1:8000/api">
+  <button id="jalan">Jalankan tes</button>
+</div>
+<div id="hasil"></div>
+
+<script>
+const hasil = document.getElementById('hasil');
+
+function tampil(judul, ok, detail) {
+  const d = document.createElement('div');
+  d.className = 'tes ' + (ok ? 'ok' : 'gagal');
+  d.innerHTML = `<b>${ok ? '✔' : '✘'} ${judul}</b><small>${detail}</small>`;
+  hasil.appendChild(d);
+}
+
+async function tes(judul, path, cek) {
+  const base = document.getElementById('url').value.replace(/\/$/, '');
+  try {
+    const res = await fetch(base + path, { headers: { Accept: 'application/json' } });
+    const data = await res.json();
+    if (!res.ok) return tampil(judul, false, `Server menjawab status ${res.status}\n${JSON.stringify(data).slice(0, 200)}`);
+    const [ok, ket] = cek(data);
+    tampil(judul, ok, ket);
+  } catch (e) {
+    tampil(judul, false,
+      'Tidak bisa terhubung.\n' +
+      '1) Apakah "php artisan serve" masih berjalan?\n' +
+      '2) Apakah alamat di atas benar?\n' +
+      '3) Kalau server jalan: cek config/cors.php (port Live Server harus terdaftar), lalu php artisan config:clear');
+  }
+}
+
+document.getElementById('jalan').addEventListener('click', async () => {
+  hasil.innerHTML = '';
+  await tes('1. Backend hidup & CORS diizinkan', '/ping',
+    d => [d.status === 'ok', 'Jawaban server: ' + JSON.stringify(d)]);
+  await tes('2. Backend terhubung ke database', '/laundries',
+    d => [Array.isArray(d), Array.isArray(d)
+      ? `Berhasil membaca database: ${d.length} laundry ditemukan` + (d.length ? '' : ' (kosong, jalankan LaundrySeeder)')
+      : 'Format jawaban tidak sesuai']);
+});
+</script>
+</body>
+</html>

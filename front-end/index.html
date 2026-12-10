@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaundryKu</title>
+    <link rel="stylesheet" href="../style.css">
+    <!-- Client key Midtrans (sandbox) -->
+    <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="Mid-client-kZGfz6oyNPFwLLwj"></script>
+</head>
+<body>
+
+<header>
+    <h1>LAUNDRYKU</h1>
+    <p>Solusi Laundry dan Antar Jemput</p>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#pesan" data-role="pelanggan" hidden>Pesan</a>
+        <a href="#lokasi">Laundry Terdekat</a>
+        <a href="#pesanan" data-role="pelanggan pegawai kurir" hidden>Pesanan</a>
+        <a href="#" id="btnLogout" data-role="pelanggan pegawai kurir" hidden>Keluar</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <h2>Selamat Datang di LaundryKu</h2>
+    <p id="salam">Cucian dijemput, bersih, diantar pulang.</p>
+</section>
+
+<section id="layanan">
+    <h2>Layanan</h2>
+    <div class="layanan">
+        <div class="card">
+            <img src="../cuci.jpg" alt="Layanan cuci pakaian" loading="lazy">
+            <h3>Cuci</h3>
+            <p>Dicuci bersih dengan deterjen dan pewangi pilihan.</p>
+        </div>
+        <div class="card">
+            <img src="../kering.jpg" alt="Layanan pengeringan pakaian" loading="lazy">
+            <h3>Kering</h3>
+            <p>Dikeringkan sampai benar-benar kering, tidak apek.</p>
+        </div>
+        <div class="card">
+            <img src="../setrika.jpg" alt="Layanan setrika pakaian" loading="lazy">
+            <h3>Setrika</h3>
+            <p>Disetrika rapi dan siap dipakai.</p>
+        </div>
+        <div class="card">
+            <img src="../antar.jpg" alt="Layanan antar-jemput cucian" loading="lazy">
+            <h3>Antar-Jemput</h3>
+            <p>Kurir ke rumahmu, hanya Rp 5.000.</p>
+        </div>
+    </div>
+    <p class="muted">Pilih Reguler (2–3 hari) atau Express (1 hari, harga ×1,5) saat memesan.</p>
+</section>
+
+<section id="akun" data-guest>
+    <h2>Masuk atau Daftar</h2>
+    <div class="dua-kolom">
+        <form id="formLogin">
+            <h3>Masuk</h3>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button>Masuk</button>
+        </form>
+        <form id="formRegister">
+            <h3>Daftar sebagai pelanggan</h3>
+            <input name="name" placeholder="Nama" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password (min. 6)" required>
+            <button>Daftar</button>
+        </form>
+    </div>
+</section>
+
+<section id="pesan" data-role="pelanggan" hidden>
+    <h2>Pesan Laundry</h2>
+    <form id="formPesan">
+        <label>Laundry <select name="laundry_id" id="selectLaundry" required></select></label>
+        <label>Nama <input name="customer_name" placeholder="Nama" required></label>
+        <label>No. WhatsApp <input name="customer_phone" placeholder="08xxxxxxxxxx" required></label>
+        <label>Alamat jemput &amp; antar <textarea name="address" placeholder="Alamat lengkap" required></textarea></label>
+        <label>Layanan
+            <select name="service">
+                <option value="reguler">Reguler (2–3 hari)</option>
+                <option value="express">Express (1 hari, ×1,5)</option>
+            </select>
+        </label>
+        <label>Perkiraan berat (kg) <input type="number" name="weight" min="1" max="50" step="0.5" value="3" required></label>
+        <label class="cek"><input type="checkbox" name="delivery" checked> Antar-jemput (+Rp 5.000)</label>
+        <label>Catatan <textarea name="notes" placeholder="Opsional"></textarea></label>
+        <button>Buat pesanan</button>
+    </form>
+</section>
+
+<section id="pesanan" data-role="pelanggan pegawai kurir" hidden>
+    <h2 id="judulPesanan">Pesanan</h2>
+    <div id="daftarPesanan"></div>
+</section>
+
+<section id="lokasi">
+    <h2>Laundry Terdekat</h2>
+    <button id="btnLokasi">Cari di dekat saya</button>
+    <ul id="daftarLaundry"></ul>
+</section>
+
+<dialog id="invoice">
+    <div id="invoiceBody"></div>
+    <div class="invoice-actions noprint">
+        <button id="btnBayarInvoice" hidden>Bayar sekarang</button>
+        <button id="btnCetak" class="ghost">Cetak / Simpan PDF</button>
+        <button id="btnTutup" class="ghost">Tutup</button>
+    </div>
+</dialog>
+
+<p id="pesanStatus" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>
